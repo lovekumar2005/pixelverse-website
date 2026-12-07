@@ -22,7 +22,7 @@ PixelVerse is a technology and digital innovation hub based in Lahore, Pakistan.
 Clone the repository:
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/lovekumar2005/pixelverse-website.git
 ```
 
 Navigate to the project folder:
