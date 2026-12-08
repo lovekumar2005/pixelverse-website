@@ -204,56 +204,5 @@ export const servicesData = [
       "Sanding & Basic Support Removal Finish",
       "Material & Strength Consultation",
     ],
-  },
-  {
-    slug: "gamezone",
-    brandName: "GameZone",
-    title: "Gaming Services",
-    tagline: "High-performance gaming setups, community tournaments, and esports experiences.",
-    shortDesc:
-      "Gaming facilities and experiences, gaming setups and services, and community activities for enthusiasts.",
-    overview:
-      "GameZone is PixelVerse's dedicated hub for Lahore's gaming community—offering high-refresh-rate gaming stations, console lounges, local tournaments, and custom PC/gaming setup consultations.",
-    icon: Gamepad2,
-    color: "text-indigo-400",
-    accentHex: "#818cf8",
-    iconBg: "rgba(99, 102, 241, 0.14)",
-    iconBorder: "rgba(129, 140, 248, 0.4)",
-    waveStart: "#6366f1",
-    waveEnd: "#a855f7",
-    features: [
-      {
-        name: "High-Spec Gaming Facilities",
-        detail:
-          "Play popular competitive and AAA titles on high-FPS gaming rigs, low-latency monitors, and next-gen consoles.",
-      },
-      {
-        name: "Tournaments & Community Events",
-        detail:
-          "Weekend FIFA/EA FC, Tekken, Valorant, and CS2 brackets bringing students and local gamers together.",
-      },
-      {
-        name: "Custom Gaming Setup & Hardware Advisory",
-        detail:
-          "Tailored PC build recommendations, peripheral selection, and ergonomic desk setup planning within your budget.",
-      },
-      {
-        name: "Group Sessions & Private Bookings",
-        detail:
-          "Book dedicated squad stations or private gaming sessions for university clubs and friend groups.",
-      },
-    ],
-    idealFor: [
-      "University Gamers & Student Squads",
-      "Competitive Esports Players",
-      "Casual Console & PC Gaming Enthusiasts",
-      "Buyers Planning Custom Gaming PC Setups",
-    ],
-    deliverables: [
-      "Hourly & All-Access Gaming Passes",
-      "Tournament Entry & Leaderboard Tracking",
-      "Custom PC Part List & Compatibility Sheet",
-      "High-Speed Fiber Low-Ping Environment",
-    ],
-  },
+  }
 ];
