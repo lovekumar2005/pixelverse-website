@@ -12,7 +12,7 @@ import {
   Zap,
 } from "lucide-react";
 
-const N8N_WEBHOOK_URL = "https://lovekumar.app.n8n.cloud/webhook/pixelverse-chatbot";
+const N8N_WEBHOOK_URL = "https://loveaswani.app.n8n.cloud/webhook/pixelverse-chatbot";
 
 function Chatbot() {
   const [isOpen, setIsOpen] = useState(false);
