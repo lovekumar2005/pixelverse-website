@@ -1,8 +1,12 @@
 import { Link } from "react-router-dom";
 import {
   Bot,
+  MessageSquare,
+  Headset,
+  Workflow,
   ArrowLeft,
   ArrowRight,
+  ArrowUpRight,
   CheckCircle2,
   PackageCheck,
   Users,
@@ -11,6 +15,9 @@ import {
   Code2,
   Box,
   Gamepad2,
+  Zap,
+  Clock,
+  ShieldCheck,
 } from "lucide-react";
 
 function ChatFlow() {
@@ -23,26 +30,40 @@ function ChatFlow() {
     paddingRight: "clamp(24px, 5vw, 80px)",
   };
 
+  const quickHighlights = [
+    { icon: Clock, label: "24/7 Instant Replies" },
+    { icon: Zap, label: "Sub-3s Response Time" },
+    { icon: ShieldCheck, label: "CRM & WhatsApp Sync" },
+  ];
+
   const capabilities = [
     {
+      step: "01",
+      icon: Bot,
       name: "AI-Powered Business Chatbots",
       detail:
         "Custom-trained conversational assistants embedded on your website to answer FAQs, qualify leads, and book appointments 24/7.",
     },
     {
+      step: "02",
+      icon: MessageSquare,
       name: "WhatsApp Business Automation",
       detail:
         "Automated order confirmations, catalog replies, follow-up sequences, and instant support flows on WhatsApp.",
     },
     {
+      step: "03",
+      icon: Headset,
       name: "Customer Support Automation",
       detail:
         "Smart ticket routing and instant AI knowledge-base responses that cut response times from hours to seconds.",
     },
     {
+      step: "04",
+      icon: Workflow,
       name: "End-to-End Workflow Automation",
       detail:
-        "Connect your CRM, Google Sheets, Gmail, and social media tools so data moves automatically without manual entry.",
+        "Connect your CRM, Google Sheets, Gmail, and social channels so data moves automatically without manual entry.",
     },
   ];
 
@@ -54,16 +75,16 @@ function ChatFlow() {
   ];
 
   const idealFor = [
-    "E-Commerce & Online Stores",
-    "Clinics, Real Estate & Service Agencies",
-    "Startups Scaling Customer Support",
-    "SMEs Looking to Cut Operational Costs",
+    "E-Commerce Stores",
+    "Clinics & Real Estate",
+    "Service Agencies",
+    "Growing SMEs",
   ];
 
   const otherServices = [
     {
       brand: "ClickStudio",
-      title: "Photography & Videography",
+      title: "Photography & Video",
       path: "/services/clickstudio",
       icon: Camera,
       color: "text-pink-400",
@@ -101,9 +122,12 @@ function ChatFlow() {
 
   return (
     <main className="relative w-full min-w-0 overflow-x-clip bg-[#050816] text-white selection:bg-blue-500/30 selection:text-white">
+      {/* ================= AMBIENT BACKGROUND ================= */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute -left-24 -top-20 h-[500px] w-[500px] rounded-full bg-blue-600/20 blur-[140px]" />
         <div className="absolute -right-20 top-0 h-[620px] w-[620px] rounded-full bg-cyan-600/20 blur-[150px]" />
+        <div className="absolute bottom-[10%] left-1/2 h-[420px] w-[760px] -translate-x-1/2 rounded-full bg-indigo-600/15 blur-[150px]" />
+
         <div
           className="absolute inset-0 opacity-35"
           style={{
@@ -114,68 +138,88 @@ function ChatFlow() {
         />
       </div>
 
-      {/* HERO */}
+      {/* ================= HERO SECTION ================= */}
       <section className="relative z-10 w-full">
         <div
           style={{
             ...containerStyle,
-            paddingTop: "44px",
-            paddingBottom: "64px",
+            paddingTop: "48px",
+            paddingBottom: "68px",
           }}
         >
+          {/* Back Link */}
           <Link
             to="/services"
-            className="inline-flex items-center gap-2 text-sm font-medium text-slate-400 transition hover:text-white"
+            className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] text-xs font-medium text-slate-300 transition hover:border-blue-400/40 hover:text-white"
+            style={{ padding: "8px 16px" }}
           >
-            <ArrowLeft size={16} />
+            <ArrowLeft size={14} />
             <span>Back to All Services</span>
           </Link>
 
-          <div className="mt-8 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+          <div
+            className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12"
+            style={{ marginTop: "32px" }}
+          >
+            {/* Left Column: Title & Summary */}
             <div className="lg:col-span-7">
               <div className="inline-flex items-center gap-3">
                 <div
-                  className="flex h-12 w-12 items-center justify-center rounded-2xl border"
+                  className="flex shrink-0 items-center justify-center rounded-2xl border"
                   style={{
-                    backgroundColor: "rgba(59, 130, 246, 0.14)",
-                    borderColor: "rgba(96, 165, 250, 0.4)",
+                    width: "48px",
+                    height: "48px",
+                    backgroundColor: "rgba(59, 130, 246, 0.16)",
+                    borderColor: "rgba(96, 165, 250, 0.45)",
                   }}
                 >
-                  <Bot size={24} className="text-blue-400" />
+                  <Bot size={24} className="text-sky-400" />
                 </div>
 
                 <span
-                  className="rounded-full border border-blue-400/35 bg-blue-500/10 text-xs font-bold uppercase tracking-widest text-blue-400"
+                  className="rounded-full border border-sky-400/35 bg-sky-500/10 text-xs font-bold uppercase tracking-widest text-sky-300"
                   style={{ padding: "6px 16px" }}
                 >
                   PixelVerse · ChatFlow
                 </span>
               </div>
 
-              <h1 className="mt-6 text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[56px]">
+              <h1
+                className="text-4xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[54px]"
+                style={{ marginTop: "24px" }}
+              >
                 AI Automation &amp;{" "}
-                <span className="bg-gradient-to-r from-[#38bdf8] to-[#818cf8] bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-[#38bdf8] via-[#60a5fa] to-[#818cf8] bg-clip-text text-transparent">
                   Smart Chatbots
                 </span>
               </h1>
 
-              <p className="mt-4 text-base font-medium text-blue-400 sm:text-lg">
+              <p
+                className="text-base font-semibold text-sky-400 sm:text-lg"
+                style={{ marginTop: "14px" }}
+              >
                 Smarter workflows and 24/7 intelligent customer engagement.
               </p>
 
-              <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-300 sm:text-base">
+              <p
+                className="max-w-2xl text-sm leading-7 text-slate-300 sm:text-base sm:leading-8"
+                style={{ marginTop: "16px" }}
+              >
                 ChatFlow helps businesses in Lahore and across Pakistan automate
                 repetitive tasks, capture leads automatically, and respond to
-                customers instantly on WhatsApp, websites, and social channels
-                using modern AI agents.
+                customers instantly on WhatsApp, websites, and social channels.
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-4">
+              {/* CTA & Quick Trust Pills */}
+              <div
+                className="flex flex-wrap items-center gap-4"
+                style={{ marginTop: "32px" }}
+              >
                 <Link
                   to="/contact"
-                  className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#3b82f6] to-[#9333ea] text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5"
+                  className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#3b82f6] to-[#9333ea] text-sm font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110"
                   style={{
-                    padding: "13px 28px",
+                    padding: "14px 28px",
                     boxShadow: "0 0 28px rgba(59, 130, 246, 0.45)",
                   }}
                 >
@@ -186,50 +230,101 @@ function ChatFlow() {
                   />
                 </Link>
               </div>
+
+              <div
+                className="flex flex-wrap items-center gap-3"
+                style={{ marginTop: "28px" }}
+              >
+                {quickHighlights.map((item) => {
+                  const HighlightIcon = item.icon;
+                  return (
+                    <div
+                      key={item.label}
+                      className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] text-xs font-medium text-slate-300"
+                      style={{ padding: "7px 14px" }}
+                    >
+                      <HighlightIcon size={14} className="text-sky-400" />
+                      <span>{item.label}</span>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
 
+            {/* Right Column: Clean Deliverables Glass Card */}
             <div className="lg:col-span-5">
               <div
-                className="rounded-3xl border border-blue-400/25 bg-[#0b1126]/90 backdrop-blur-xl"
+                className="relative overflow-hidden rounded-3xl border border-sky-400/30 bg-gradient-to-b from-[#111a38]/95 to-[#090f24]/95 backdrop-blur-xl"
                 style={{
-                  padding: "30px",
-                  boxShadow: "0 0 45px rgba(30, 41, 82, 0.45)",
+                  padding: "32px",
+                  boxShadow: "0 18px 50px rgba(15, 23, 42, 0.75)",
                 }}
               >
-                <div className="flex items-center gap-3 border-b border-white/10 pb-4">
-                  <PackageCheck size={22} className="text-blue-400" />
-                  <h2 className="text-lg font-bold text-white">
-                    What You Receive
-                  </h2>
+                {/* Top Glow Bar */}
+                <div
+                  className="absolute left-0 right-0 top-0 h-[3px]"
+                  style={{
+                    background:
+                      "linear-gradient(90deg, #38bdf8, #818cf8, transparent)",
+                  }}
+                />
+
+                <div
+                  className="flex items-center gap-3 border-b border-white/10"
+                  style={{ paddingBottom: "18px" }}
+                >
+                  <div
+                    className="flex shrink-0 items-center justify-center rounded-xl border border-sky-400/30 bg-sky-500/15"
+                    style={{ width: "40px", height: "40px" }}
+                  >
+                    <PackageCheck size={20} className="text-sky-400" />
+                  </div>
+                  <div>
+                    <h2 className="text-lg font-extrabold text-white">
+                      What You Receive
+                    </h2>
+                    <p className="text-xs text-slate-400">
+                      Included in every deployment
+                    </p>
+                  </div>
                 </div>
 
-                <ul className="mt-5 flex flex-col gap-3.5">
+                <ul
+                  className="flex flex-col"
+                  style={{ marginTop: "22px", gap: "14px" }}
+                >
                   {deliverables.map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-3 text-sm text-slate-200"
+                      className="flex items-start gap-3 text-sm font-medium text-slate-200"
                     >
                       <CheckCircle2
                         size={18}
-                        className="mt-0.5 shrink-0 text-blue-400"
+                        className="mt-0.5 shrink-0 text-sky-400"
                       />
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
 
-                <div className="mt-7 border-t border-white/10 pt-5">
+                <div
+                  className="border-t border-white/10"
+                  style={{ marginTop: "26px", paddingTop: "20px" }}
+                >
                   <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
-                    <Users size={15} className="text-blue-400" />
+                    <Users size={14} className="text-sky-400" />
                     <span>Ideal For</span>
                   </div>
 
-                  <div className="mt-3 flex flex-wrap gap-2">
+                  <div
+                    className="flex flex-wrap gap-2"
+                    style={{ marginTop: "12px" }}
+                  >
                     {idealFor.map((audience) => (
                       <span
                         key={audience}
-                        className="rounded-full border border-white/10 bg-white/[0.04] text-xs text-slate-200"
-                        style={{ padding: "6px 12px" }}
+                        className="rounded-full border border-white/15 bg-white/[0.05] text-xs font-medium text-slate-200"
+                        style={{ padding: "6px 13px" }}
                       >
                         {audience}
                       </span>
@@ -242,62 +337,97 @@ function ChatFlow() {
         </div>
       </section>
 
-      {/* CAPABILITIES */}
+      {/* ================= CAPABILITIES GRID ================= */}
       <section className="relative z-10 w-full">
         <div
           style={{
             ...containerStyle,
             paddingTop: "12px",
-            paddingBottom: "84px",
+            paddingBottom: "96px",
           }}
         >
-          <h2 className="text-2xl font-extrabold text-white sm:text-3xl">
-            Key ChatFlow Capabilities
-          </h2>
-
-          <div className="mt-7 grid grid-cols-1 gap-6 md:grid-cols-2">
-            {capabilities.map((item, idx) => (
-              <div
-                key={item.name}
-                className="rounded-2xl border border-white/10 bg-[#0b1126]/90 backdrop-blur-md transition-all duration-300 hover:border-blue-400/45"
-                style={{ padding: "28px" }}
-              >
-                <span
-                  className="inline-block rounded-lg border border-blue-400/30 bg-blue-500/10 text-xs font-bold text-blue-400"
-                  style={{ padding: "4px 10px" }}
-                >
-                  0{idx + 1}
-                </span>
-                <h3 className="mt-4 text-lg font-bold text-white">
-                  {item.name}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-300/85">
-                  {item.detail}
-                </p>
-              </div>
-            ))}
+          <div style={{ marginBottom: "32px" }}>
+            <span className="text-xs font-bold uppercase tracking-widest text-sky-400">
+              Core Solutions
+            </span>
+            <h2
+              className="text-2xl font-extrabold text-white sm:text-3xl"
+              style={{ marginTop: "6px" }}
+            >
+              Key ChatFlow Capabilities
+            </h2>
           </div>
 
-          {/* OTHER DIVISIONS */}
-          <div className="mt-16 border-t border-white/10 pt-12">
-            <h3 className="text-xl font-bold text-white">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            {capabilities.map((item) => {
+              const CapIcon = item.icon;
+              return (
+                <div
+                  key={item.name}
+                  className="group relative overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-b from-[#111a38]/90 to-[#090f24]/95 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-sky-400/50"
+                  style={{ padding: "30px" }}
+                >
+                  <div className="flex items-center justify-between">
+                    <div
+                      className="flex items-center justify-center rounded-xl border border-sky-400/30 bg-sky-500/15 transition-transform duration-300 group-hover:scale-105"
+                      style={{ width: "46px", height: "46px" }}
+                    >
+                      <CapIcon size={22} className="text-sky-400" />
+                    </div>
+
+                    <span
+                      className="rounded-lg border border-sky-400/25 bg-sky-500/10 text-xs font-bold text-sky-300"
+                      style={{ padding: "4px 10px" }}
+                    >
+                      {item.step}
+                    </span>
+                  </div>
+
+                  <h3
+                    className="text-lg font-extrabold text-white sm:text-xl"
+                    style={{ marginTop: "20px" }}
+                  >
+                    {item.name}
+                  </h3>
+                  <p
+                    className="text-sm leading-relaxed text-slate-300"
+                    style={{ marginTop: "10px" }}
+                  >
+                    {item.detail}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* ================= OTHER DIVISIONS ================= */}
+          <div
+            className="border-t border-white/10"
+            style={{ marginTop: "72px", paddingTop: "48px" }}
+          >
+            <h3 className="text-xl font-extrabold text-white">
               Explore Other PixelVerse Divisions
             </h3>
 
-            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div
+              className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
+              style={{ marginTop: "24px" }}
+            >
               {otherServices.map((other) => {
                 const OtherIcon = other.icon;
                 return (
                   <Link
                     key={other.brand}
                     to={other.path}
-                    className="group flex items-center justify-between rounded-2xl border border-white/10 bg-[#0b1126]/85 transition-all hover:-translate-y-1 hover:border-blue-400/45"
+                    className="group flex items-center justify-between rounded-2xl border border-white/15 bg-[#0b1126]/90 transition-all duration-300 hover:-translate-y-1 hover:border-sky-400/50"
                     style={{ padding: "18px 20px" }}
                   >
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-3.5">
                       <div
-                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border"
+                        className="flex shrink-0 items-center justify-center rounded-xl border"
                         style={{
+                          width: "42px",
+                          height: "42px",
                           backgroundColor: other.bg,
                           borderColor: other.border,
                         }}
@@ -312,9 +442,9 @@ function ChatFlow() {
                       </div>
                     </div>
 
-                    <ArrowRight
-                      size={16}
-                      className="text-slate-400 transition-transform group-hover:translate-x-1 group-hover:text-white"
+                    <ArrowUpRight
+                      size={17}
+                      className="text-slate-400 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white"
                     />
                   </Link>
                 );
@@ -322,25 +452,34 @@ function ChatFlow() {
             </div>
           </div>
 
-          {/* CTA BANNER */}
+          {/* ================= BOTTOM CTA BANNER ================= */}
           <div
-            className="relative overflow-hidden rounded-2xl border border-blue-400/25 bg-gradient-to-r from-[#0d1533]/95 via-[#14143b]/95 to-[#0d1533]/95"
+            className="relative overflow-hidden rounded-2xl border border-sky-400/30 bg-gradient-to-r from-[#10193d] via-[#171847] to-[#10193d]"
             style={{
-              marginTop: "48px",
-              padding: "30px 36px",
-              boxShadow: "0 0 45px rgba(30, 41, 82, 0.5)",
+              marginTop: "56px",
+              padding: "32px 38px",
+              boxShadow: "0 14px 45px rgba(15, 23, 42, 0.65)",
             }}
           >
+            <div className="pointer-events-none absolute -left-10 top-1/2 h-32 w-32 -translate-y-1/2 rounded-full bg-sky-500/20 blur-3xl" />
+            <div className="pointer-events-none absolute -right-10 top-1/2 h-32 w-32 -translate-y-1/2 rounded-full bg-purple-500/20 blur-3xl" />
+
             <div className="relative z-10 flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
               <div className="flex items-center gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-blue-400/30 bg-blue-500/15">
-                  <Sparkles size={24} className="text-blue-300" />
+                <div
+                  className="flex shrink-0 items-center justify-center rounded-xl border border-sky-400/35 bg-sky-500/15"
+                  style={{ width: "50px", height: "50px" }}
+                >
+                  <Sparkles size={24} className="text-sky-300" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-white sm:text-xl">
+                  <h3 className="text-lg font-extrabold text-white sm:text-xl">
                     Ready to automate with ChatFlow?
                   </h3>
-                  <p className="mt-0.5 text-xs text-slate-300/85 sm:text-sm">
+                  <p
+                    className="text-xs text-slate-300 sm:text-sm"
+                    style={{ marginTop: "4px" }}
+                  >
                     Talk to our Lahore AI automation specialists today.
                   </p>
                 </div>
@@ -348,10 +487,10 @@ function ChatFlow() {
 
               <Link
                 to="/contact"
-                className="group inline-flex shrink-0 items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#3b82f6] to-[#9333ea] text-xs font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 sm:text-sm"
+                className="group inline-flex shrink-0 items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#3b82f6] to-[#9333ea] text-xs font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 sm:text-sm"
                 style={{
-                  padding: "13px 26px",
-                  boxShadow: "0 0 25px rgba(99, 102, 241, 0.4)",
+                  padding: "14px 28px",
+                  boxShadow: "0 0 26px rgba(99, 102, 241, 0.45)",
                 }}
               >
                 <span>Start a Project</span>
